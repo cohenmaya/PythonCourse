@@ -1,4 +1,37 @@
 #Conditions and Iteration Exercise
-number = 1
-print(number)
+    #Write a function that receives a list of numbers and returns the first number that is larger than the sum of its 
+    # two neighbors (with the first and the last numbers counting as each other’s neighbors), 
+    # or None if no such number is found.
+from unittest import result
+
+
+def find_larger_than_sum_of_neighbours(numbers: list):
+    for n, number in enumerate(numbers):
+        left = numbers[n - 1]
+        right = numbers[(n + 1) % len(numbers)]
+        if number > (left + right):
+            return number
+        else:
+            return None
+
+numbers = [8, 2, 3, 4, 5]
+print(find_larger_than_sum_of_neighbours(numbers))
 #Functions and Comprehensions Exercise
+#Write a function that receives an iterable of full subject names (first name and then last name) and
+# returns a dictionary of nested dictionaries, wherein each key is in the format “sub-i” and
+# each value is a dictionary containing the keys "first_name" and "last_name", as well as the corresponding values.
+# e.g., 
+#   >>> subjects = ["Freddie Mercury", "Robert Plant"]
+#   >>> parse_subject_names(subjects)
+#   {'sub-0': {'first_name': 'Freddie', 'last_name': 'Mercury'},
+#   'sub-1': {'first_name': 'Robert', 'last_name': 'Plant'}}}
+subjects = ["Freddie Mercury", "Robert Plant"]
+def parse_subjects_names (subjects: list) -> dict:
+    result = {}
+    for n, name in enumerate(subjects):
+        name = name.split()
+        first_name = name[0]
+        last_name = name[1]
+        result[f'sub-{n}'] = {'first_name': first_name, 'last_name': last_name}
+    return result
+print(parse_subjects_names(subjects))
