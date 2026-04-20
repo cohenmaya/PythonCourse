@@ -1,0 +1,34 @@
+#Exercise 1 : Enigma code
+def enigma_code(letters, table):
+    """Encode\decode the letters using the table. 
+    
+    If a letter in letters isn't found in table,
+    None is returned.
+    
+    Parameters
+    ----------
+    letters : iterable
+        The letters to encode or decode
+    table : dictionary
+        A real "dictionary" which defines the translation 
+        from one letter to the other
+        
+    Returns
+    -------
+    result : list
+        A list of translated letters
+    """
+    result = []
+    for letter in letters:
+        result.append(table.get(letter))  # the .get() method of a dictionary is great
+    return result
+print(enigma_code(['a', 'b', 'c'], {'a': 'm', 'b': 'n', 'c': 'o'}))
+
+# Exercise 2 : List slicer
+def list_slicer(l): # Define a function that takes a list 'l' as input
+    length = len(l) # Get the total number of elements in the list
+    middle_index = length // 2  # Find the midpoint using integer (floor) division 
+    if length % 2 != 0: # Check if the list has an odd number of elements
+        middle_index += 1 # If odd, shift the split point right by 1 (middle element goes to second half)
+    return l[:middle_index], l[middle_index:] # Return two slices: everything before and everything from the midpoint onward
+print(list_slicer([1, 2, 3, 4, 5]))
